@@ -1,8 +1,3 @@
-getwd()
-file.exists("cldf/forms.csv")
-
-install.packages(c("readr", "dplyr"))
-
 library(readr)
 library(dplyr)
 
@@ -23,37 +18,51 @@ joined <- forms |>
     by = "Parameter_ID"
   )
 
-# Calculate the mean borrowed score of each language
+# Cleaning: remove concepts that only have a few forms (<40 forms)
 
-language_summary <- joined |>
-  group_by(Language) |>
+cleaned <- joined |>
+  group_by(Parameter_ID) |>
+  filter(n() >= 40) |>
+  ungroup()
+
+# Calculate summary statistics for each concept
+
+summary_by_concept <- cleaned |>
+  group_by(Parameter_ID, Concept, Semantic_category, Semantic_field) |>
   summarize(
     form_rows = n(),
     scored_rows = sum(!is.na(Borrowed_score)),
-    mean_borrowed_score = if (all(is.na(Borrowed_score))) {
-      NA_real_
-    } else {
-      mean(Borrowed_score, na.rm = TRUE)
-    },
+    mean_borrowed_score = mean(Borrowed_score),
+    median_borrowed_score = median(Borrowed_score),
+    sd_borrowed_score = sd(Borrowed_score),
     .groups = "drop"
   ) |>
   arrange(desc(mean_borrowed_score))
 
-# Calculate the mean borrowed score of each concept
+# Calculate summary statistics by semantic category
 
-concept_summary <- joined |>
-  group_by(Concept, Semantic_category, Semantic_field) |>
+summary_by_semantic_category <- cleaned |>
+  group_by(Semantic_category) |>
   summarize(
     form_rows = n(),
     scored_rows = sum(!is.na(Borrowed_score)),
-    mean_borrowed_score = if (all(is.na(Borrowed_score))) {
-      NA_real_
-    } else {
-      mean(Borrowed_score, na.rm = TRUE)
-    },
+    mean_borrowed_score = mean(Borrowed_score),
+    median_borrowed_score = median(Borrowed_score),
+    sd_borrowed_score = sd(Borrowed_score),
     .groups = "drop"
   ) |>
-  filter(
-    form_rows > 40
+  arrange(desc(mean_borrowed_score))
+
+# Calculate summary statistics by semantic field
+
+summary_by_semantic_field <- cleaned |>
+  group_by(Semantic_field) |>
+  summarize(
+    form_rows = n(),
+    scored_rows = sum(!is.na(Borrowed_score)),
+    mean_borrowed_score = mean(Borrowed_score),
+    median_borrowed_score = median(Borrowed_score),
+    sd_borrowed_score = sd(Borrowed_score),
+    .groups = "drop"
   ) |>
   arrange(desc(mean_borrowed_score))
