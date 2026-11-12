@@ -1,5 +1,7 @@
+library(ggrepel)
 library(readr)
 library(dplyr)
+library(ggplot2)
 
 forms <- read_csv("cldf/forms.csv", show_col_types = FALSE)
 languages <- read_csv("cldf/languages.csv", show_col_types = FALSE) |>
@@ -66,3 +68,36 @@ summary_by_semantic_field <- cleaned |>
     .groups = "drop"
   ) |>
   arrange(desc(mean_borrowed_score))
+
+# Box and whisker plot of semantic categories
+
+summary_by_concept |>
+  filter(!is.na(mean_borrowed_score), !is.na(Semantic_category)) |>
+  ggplot(aes(
+    x = reorder(Semantic_category, mean_borrowed_score, FUN = median),
+    y = mean_borrowed_score
+  )) +
+  geom_boxplot() +
+  coord_flip() +
+  scale_y_continuous(limits = c(0, 1), breaks = seq(0, 1, by = 0.25)) +
+  labs(x = "Semantic category", y = "Mean borrowed score per concept") +
+  theme_minimal()
+
+# Scatter plot of semantic fields
+
+summary_by_semantic_field |>
+  filter(!is.na(scored_rows), !is.na(mean_borrowed_score)) |>
+  ggplot(aes(
+    x = scored_rows,
+    y = mean_borrowed_score,
+    label = Semantic_field
+  )) +
+  geom_point() +
+  geom_text_repel(max.overlaps = Inf) +
+  scale_y_continuous(limits = c(0, 1)) +
+  labs(
+    x = "Number of scored forms",
+    y = "Mean borrowed score",
+    title = "Mean borrowed score by semantic field"
+  ) +
+  theme_minimal()
