@@ -1,0 +1,25 @@
+Semantic_Field,Total_Concepts,Median,IQR,Mean,Rarely_n,Rarely_Pct,Mod_n,Freq_n,Freq_Pct
+Miscellaneous function words,3,0.019,0.034,0.041,3,100,0,0,0
+Law,1,0.131,0,0.131,1,100,0,0,0
+Spatial relations,34,0.1,0.089,0.1,33,97.1,1,0,0
+Sense perception,24,0.088,0.051,0.101,23,95.8,1,0,0
+Motion,25,0.122,0.105,0.117,23,92,2,0,0
+Kinship,10,0.156,0.085,0.146,9,90,1,0,0
+Basic actions and technology,23,0.125,0.07,0.148,20,87,3,0,0
+The body,85,0.118,0.063,0.134,72,84.7,13,0,0
+The physical world,31,0.147,0.069,0.147,26,83.9,5,0,0
+Time,12,0.092,0.084,0.123,10,83.3,2,0,0
+Cognition,16,0.057,0.115,0.141,12,75,3,1,6.2
+Possession,8,0.114,0.102,0.184,6,75,2,0,0
+Food and drink,22,0.136,0.17,0.19,16,72.7,5,1,4.5
+Emotions and values,14,0.126,0.111,0.157,10,71.4,4,0,0
+Warfare and hunting,3,0.132,0.124,0.189,2,66.7,1,0,0
+Animals,18,0.156,0.117,0.205,12,66.7,6,0,0
+Agriculture and vegetation,6,0.185,0.118,0.172,4,66.7,2,0,0
+Speech and language,14,0.135,0.161,0.213,9,64.3,3,2,14.3
+Quantity,10,0.179,0.084,0.175,6,60,4,0,0
+The house,7,0.227,0.204,0.281,3,42.9,3,1,14.3
+Clothing and grooming,6,0.413,0.32,0.381,2,33.3,3,1,16.7
+Social and political relations,4,0.232,0.104,0.238,1,25,3,0,0
+Religion and belief,1,0.366,0,0.366,0,0,1,0,0
+Modern world,1,0.581,0,0.581,0,0,1,0,0
